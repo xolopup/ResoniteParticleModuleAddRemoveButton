@@ -1,0 +1,7 @@
+<Project>
+  <!-- Compiles ResoniteImGuiLib into the mod, for loaders that cannot load its BepInEx plugin. -->
+  <ItemGroup>
+    <Compile Include="$(ImGuiLibSource)ImGuiInstance.cs;$(ImGuiLibSource)SDL3\*.cs" LinkBase="ResoniteImGuiLib" />
+    <Compile Include="$(MSBuildThisFileDirectory)ImGuiLibHost.cs" LinkBase="ResoniteImGuiLib" />
+  </ItemGroup>
+</Project>

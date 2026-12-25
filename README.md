@@ -7,8 +7,8 @@ Adds a button to PhotonDust particle module components which quickly adds or rem
 
 Related issue: https://github.com/Yellow-Dog-Man/Resonite-Issues/issues/3324
 
-This fork adds builds for BepInEx (BepisLoader) and ResoniteModLoader next to the original MonkeyLoader mod, and a
-window made with [ResoniteImGuiLib](https://github.com/art0007i/ResoniteImGuiLib). Every particle module gets two buttons
+This fork has builds for BepInEx (BepisLoader), ResoniteModLoader and MonkeyLoader from the same code, and adds a window
+made with [ResoniteImGuiLib](https://github.com/art0007i/ResoniteImGuiLib). Every particle module gets two buttons
 in the inspector:
 
 - **Add Module / Remove Module** adds the module to the nearest parent ParticleStyle, or removes it.
@@ -22,9 +22,10 @@ Needs the .NET 11 SDK. The game does not have to be installed.
 git clone --recurse-submodules https://github.com/xolopup/ResoniteParticleModuleAddRemoveButton
 dotnet build bepis -c Release
 dotnet build rml -c Release
+dotnet build monkeyloader -c Release
 ```
 
-The files to install are put in `dist/bepis` and `dist/rml`.
+The files to install are put in `dist/bepis`, `dist/rml` and `dist/monkeyloader`.
 
 ## Installation
 
@@ -40,15 +41,16 @@ Install only one of these builds, otherwise the buttons appear twice.
 1. Install [ResoniteModLoader](https://github.com/resonite-modding-group/ResoniteModLoader).
 2. Copy `rml_mods` and `rml_libs` from `dist/rml` into your Resonite folder. ResoniteImGuiLib is compiled into the mod.
 
-### MonkeyLoader (original, without the window)
+### MonkeyLoader
 
-1. Install [MonkeyLoader Resonite GamePack](https://github.com/ResoniteModdingGroup/MonkeyLoader.GamePacks.Resonite)
-2. [Download the mod](https://github.com/Nytra/ResoniteParticleModuleAddRemoveButton/releases/latest)
-3. Place it in your `MonkeyLoader/Mods` folder inside your Resonite installation
+1. Install [MonkeyLoader Resonite GamePack](https://github.com/ResoniteModdingGroup/MonkeyLoader.GamePacks.Resonite).
+   Use a version that runs on .NET 11; it was tested to load in 0.34.1.
+2. Copy the `.nupkg` from `dist/monkeyloader/MonkeyLoader/Mods` into the `MonkeyLoader/Mods` folder inside your Resonite
+   installation. ResoniteImGuiLib is compiled into the mod.
 
 ## Layout
 
-- `shared/`: the module logic, inspector buttons and ImGui window, used by both builds below
-- `bepis/`, `rml/`: the entry point for each loader
-- `imguilib/`: builds the ResoniteImGuiLib plugin from `external/ResoniteImGuiLib`
-- `ParticleModuleAddRemoveButton/`: the original MonkeyLoader mod
+- `shared/`: the module logic, inspector buttons and ImGui window, used by every build
+- `bepis/`, `rml/`, `monkeyloader/`: the entry point for each loader
+- `imguilib/`: builds the ResoniteImGuiLib plugin for BepInEx from `external/ResoniteImGuiLib`
+- `imguilib/embedded/`: compiles the same sources into the RML and MonkeyLoader mods

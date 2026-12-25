@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- ResoniteImGuiLib is a BepInEx plugin, so here its sources are compiled into the mod; see ImGuiLibHost.cs. -->
   <Import Project="..\shared\Shared.props" />
+  <Import Project="..\imguilib\embedded\Embedded.props" />
 
   <PropertyGroup>
     <Version>1.1.0</Version>
@@ -9,7 +9,6 @@
 
   <ItemGroup>
     <Compile Include="..\shared\*.cs" LinkBase="shared" />
-    <Compile Include="$(ImGuiLibSource)ImGuiInstance.cs;$(ImGuiLibSource)SDL3\*.cs" LinkBase="ResoniteImGuiLib" />
     <PackageReference Include="ResoniteModLoader" Version="5.0.6" PrivateAssets="all" />
   </ItemGroup>
 

@@ -15,6 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="embedded\**" />
     <Compile Include="$(ImGuiLibSource)*.cs;$(ImGuiLibSource)SDL3\*.cs" LinkBase="ResoniteImGuiLib" />
     <PackageReference Include="BepInEx.ResonitePluginInfoProps" Version="3.*" />
     <PackageReference Include="ResoniteModding.BepInExResoniteShim" Version="0.10.*" />

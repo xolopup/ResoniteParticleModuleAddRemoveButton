@@ -1,4 +1,5 @@
 using HarmonyLib;
+using ImGuiNET;
 using ResoniteModLoader;
 
 namespace ParticleModuleAddRemoveButton;
@@ -12,7 +13,10 @@ public class Mod : ResoniteMod
 
     public override void OnEngineInit()
     {
-        ResoniteImGuiLib.Plugin.Init();
+        // RML loads every dll directly in rml_libs as managed, so the native one is in rml_libs/native.
+        ResoniteImGuiLib.Plugin.Init(
+            new(Error, Debug),
+            file => Path.Combine(Path.GetDirectoryName(typeof(ImGui).Assembly.Location)!, "native", file));
         new Harmony(ParticleModules.HarmonyId).PatchAll(typeof(Mod).Assembly);
     }
 }

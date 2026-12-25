@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\shared\Shared.props" />
+  <Import Project="..\imguilib\embedded\Embedded.props" />
+
+  <PropertyGroup>
+    <RootNamespace>ParticleModuleAddRemoveButton</RootNamespace>
+    <PackageId>ParticleModuleAddRemoveButton</PackageId>
+    <Title>Particle Module Add/Remove Button</Title>
+    <Authors>Nytra and contributors</Authors>
+    <Version>1.1.0</Version>
+    <Description>Adds buttons to PhotonDust particle module components to quickly add or remove modules from the nearest parent ParticleStyle.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/xolopup/ResoniteParticleModuleAddRemoveButton</PackageProjectUrl>
+    <RepositoryUrl>$(PackageProjectUrl).git</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>mod; mods; monkeyloader; resonite</PackageTags>
+    <!-- The MonoMod that the packages pull in is only compiled against. At runtime MonkeyLoader brings its own, which supports .NET 11. -->
+    <MonoMod_ReallySkipCheckTargetRuntime>true</MonoMod_ReallySkipCheckTargetRuntime>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageOutputPath>$(DistDir)monkeyloader\MonkeyLoader\Mods</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\shared\*.cs" LinkBase="shared" />
+    <PackageReference Include="MonkeyLoader" Version="0.29.0" />
+    <PackageReference Include="MonkeyLoader.GamePacks.Resonite" Version="0.33.0" />
+    <!-- MonkeyLoader only loads what is in the package itself. -->
+    <PackageReference Update="ImGui.NET" PrivateAssets="all" />
+    <None Include="$(PkgImGui_NET)\lib\net8.0\ImGui.NET.dll" Pack="true" PackagePath="lib\$(TargetFramework)" Visible="false" />
+    <EmbeddedResource Include="$(PkgImGui_NET)\runtimes\win-x64\native\cimgui.dll" LogicalName="cimgui.dll" Visible="false" />
+    <EmbeddedResource Include="$(PkgImGui_NET)\runtimes\linux-x64\native\libcimgui.so" LogicalName="libcimgui.so" Visible="false" />
+    <None Include="..\README.md" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+</Project>
