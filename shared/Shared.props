@@ -1,0 +1,23 @@
+<Project>
+  <!-- Common to the BepInEx and RML builds. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <RepoRoot>$(MSBuildThisFileDirectory)..\</RepoRoot>
+    <ImGuiLibSource>$(RepoRoot)external\ResoniteImGuiLib\Plugin\</ImGuiLibSource>
+    <DistDir>$(RepoRoot)dist\</DistDir>
+    <RestoreAdditionalProjectSources>https://nuget-modding.resonite.net/v3/index.json</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Resonite.GameLibs" Version="2026.12.24.1224" PrivateAssets="all" />
+    <PackageReference Include="ImGui.NET" Version="1.91.6.1" GeneratePathProperty="true" />
+    <!-- The SDL3 bindings the game ships. -->
+    <PackageReference Include="YellowDogMan.SDL-CS" Version="1.1.2" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

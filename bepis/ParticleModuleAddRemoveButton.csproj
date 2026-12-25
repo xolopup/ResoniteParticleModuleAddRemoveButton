@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\shared\Shared.props" />
+
+  <PropertyGroup>
+    <Version>1.1.0</Version>
+    <Authors>Nytra and contributors</Authors>
+    <RepositoryUrl>https://github.com/xolopup/ResoniteParticleModuleAddRemoveButton</RepositoryUrl>
+    <PackageId>ParticleModuleAddRemoveButton</PackageId>
+    <Product>ParticleModuleAddRemoveButton</Product>
+    <RootNamespace>ParticleModuleAddRemoveButton</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\shared\*.cs" LinkBase="shared" />
+    <ProjectReference Include="..\imguilib\ResoniteImGuiLib.csproj" />
+    <PackageReference Include="BepInEx.ResonitePluginInfoProps" Version="3.*" />
+    <PackageReference Include="ResoniteModding.BepInExResoniteShim" Version="0.10.*" />
+  </ItemGroup>
+
+  <Target Name="Stage" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DistDir)bepis\plugins\ParticleModuleAddRemoveButton" />
+  </Target>
+</Project>

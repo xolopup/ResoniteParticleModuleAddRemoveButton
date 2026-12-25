@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The unmodified ResoniteImGuiLib BepInEx plugin, built from the submodule against the SDL3-CS that the
+    game ships. The published 2.0.0 package has no way to reopen a closed window.
+  -->
+  <Import Project="..\shared\Shared.props" />
+
+  <PropertyGroup>
+    <Version>2.1.0</Version>
+    <Authors>art0007i</Authors>
+    <RepositoryUrl>https://github.com/art0007i/ResoniteImGuiLib</RepositoryUrl>
+    <PackageId>art0007i.ResoniteImGuiLib</PackageId>
+    <Product>ResoniteImGuiLib</Product>
+    <RootNamespace>ResoniteImGuiLib</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(ImGuiLibSource)*.cs;$(ImGuiLibSource)SDL3\*.cs" LinkBase="ResoniteImGuiLib" />
+    <PackageReference Include="BepInEx.ResonitePluginInfoProps" Version="3.*" />
+    <PackageReference Include="ResoniteModding.BepInExResoniteShim" Version="0.10.*" />
+    <PackageReference Include="ResoniteModding.BepisResoniteWrapper" Version="1.*" />
+  </ItemGroup>
+
+  <Target Name="Stage" AfterTargets="Build">
+    <ItemGroup>
+      <StageFile Include="$(TargetPath);$(PkgImGui_NET)\lib\net8.0\ImGui.NET.dll" />
+      <StageFile Include="$(PkgImGui_NET)\runtimes\win-x64\native\cimgui.dll;$(PkgImGui_NET)\runtimes\linux-x64\native\libcimgui.so" />
+      <StageFile Include="$(RepoRoot)external\ResoniteImGuiLib\LICENSE" />
+    </ItemGroup>
+    <Copy SourceFiles="@(StageFile)" DestinationFolder="$(DistDir)bepis\plugins\ResoniteImGuiLib" />
+  </Target>
+</Project>

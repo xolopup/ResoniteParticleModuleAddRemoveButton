@@ -1,0 +1,3 @@
+[submodule "external/ResoniteImGuiLib"]
+	path = external/ResoniteImGuiLib
+	url = https://github.com/art0007i/ResoniteImGuiLib.git
